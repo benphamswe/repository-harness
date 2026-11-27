@@ -1,6 +1,6 @@
 ---
 name: onboard-repository
-description: Inspect an unfamiliar or brownfield repository, trace one real operational path, and propose evidence-backed improvements that help future agents work independently. Use when explicitly asked to onboard, map, assess, or backfill agent-facing repository guidance; use again after the user approves exact proposal items. The first pass is read-only and must not edit files, install tools, start services, create state, or infer missing product policy.
+description: Use only when the user explicitly invokes `$onboard-repository`. Inspect an unfamiliar repository, trace one operational path, identify missing capabilities, and propose evidence-backed knowledge improvements. The first pass is read-only; apply exact approved items only within the requested scope.
 ---
 
 # Onboard Repository
@@ -232,7 +232,10 @@ fresh agent could execute it without undocumented human help.
 
 ### 4. Propose the smallest useful backfill
 
-Return a proposal; do not write it. Each item must include:
+Propose only missing knowledge or navigation; do not write it. When existing
+code, interfaces, commands, tests, and examples already explain the inspected
+path, retain references in the map and return no proposals. Do not create
+summary documentation merely to produce a patch. Each proposed item must include:
 
 1. the concrete agent failure it prevents;
 2. evidence and exact source paths;
@@ -349,6 +352,10 @@ claims with unhashed source ranges, complete proposed destination images,
 unknowns, and limitations. The emitter reads every pinned blob, computes every
 digest, renders each patch, and writes one authenticated bundle to stdout
 without creating a draft file.
+
+For no backfill, supply empty `claims` and `hunks` arrays. Keep all four boundary
+rows and limitations; authentication and no-mutation reporting still apply.
+There are no patch IDs or edits to approve in this outcome.
 
 ```text
 <non-materializing command that prints the JSON spec> |

@@ -4,7 +4,7 @@ Turn a software repository into a legible, agent-ready workspace.
 
 `repository-harness` installs a small repository protocol and a safe updater.
 The repository remains the system of record: product documents, decisions,
-plans, code, tests, CI, and runtime evidence define the work.
+code, tests, CI, and runtime evidence define the work.
 
 It is not a task database, story tracker, agent orchestrator, or application
 runtime.
@@ -21,9 +21,21 @@ Coding agents often fail for ordinary engineering reasons:
 - an agent invents product policy when the request leaves a material choice
   open.
 
-Harness provides a compact entrypoint, a navigable repository map, durable plans
-only when work needs them, explicit judgment boundaries, and mechanical
-validation.
+Harness provides a compact entrypoint, a navigable repository map, optional
+knowledge-discovery tools, and a safe maintenance binary.
+
+## Repository Understanding
+
+Find current behavior in code, types, interfaces, commands, tests, and examples.
+Keep product intent and rationale where the repository already owns them.
+Identify missing capabilities needed to act, observe, or verify, and report
+uncertainty rather than inventing commands or claiming unsupported results.
+
+Consumer repositories own task workflow and planning. Harness skills run only
+when explicitly requested; installation does not activate them.
+
+Start with [`AGENTS.md`](AGENTS.md) and the repository map in
+[`docs/README.md`](docs/README.md)
 
 ## Built For Infra And Ops-Heavy Repos
 
@@ -57,79 +69,17 @@ Common technology surfaces this harness pattern applies well to:
 - Observability: logging, metrics/monitoring, distributed tracing, alerting
 - CI/CD: pipeline definitions, deployment gates, release automation
 
-## The Problem
-
-````text
-read-only request
-  -> inspect the smallest authoritative surface
-  -> answer with evidence
-
-bounded change
-  -> inspect authority and affected behavior
-  -> implement the smallest coherent change
-  -> run relevant proof
-
-multi-session or coordinated change
-  -> create docs/plans/active/<plan>.md
-  -> keep decisions, progress, recovery, and validation current
-  -> move the validated plan to docs/plans/completed/
-
-A repository starts to have a harness when it helps an agent answer practical
-engineering questions without relying only on chat history:
-
-- What should I read first?
-- What type of work is this?
-- Which product contract does it affect?
-- How risky is the change?
-- What proof will show the work is done?
-- What decision or lesson should future agents inherit?
-
-In this repo, those answers live in:
-
-- `AGENTS.md` — the stable agent shim with local project notes and Harness
-  doc links.
-- `docs/HARNESS.md` — the human-agent collaboration model.
-- `docs/FEATURE_INTAKE.md` — tiny, normal, and high-risk work classification.
-- `docs/ARCHITECTURE.md` — architecture discovery and boundary rules.
-- `docs/TEST_MATRIX.md` — behavior-to-proof validation expectations.
-- `docs/stories/` — story packets and backlog items.
-- `docs/decisions/` — durable decisions and tradeoffs.
-- `docs/templates/` — reusable spec, story, decision, and validation templates.
-
-OpenAI describes this shift as an agent-first world where humans steer and
-agents execute:
-
-<https://openai.com/index/harness-engineering/>
-
-## Install Harness Into A Project
-
-From a target project directory, run:
-
-```bash
-curl -fsSL "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --yes
-material product ambiguity
-  -> stop before mutation
-  -> present the concrete choice and consequences
-````
-
-A typo does not need a plan. A migration spanning sessions does. A request to
-“add rate limiting” without a quota, identity key, enforcement owner, shared
-state topology, or response contract must stop before implementation.
-
-Start with [`AGENTS.md`](AGENTS.md), then
-[`docs/WORKFLOW.md`](docs/WORKFLOW.md).
-
 ## What Gets Installed
 
 The default core contains:
 
 - a compact `AGENTS.md` entrypoint;
-- the repository workflow and documentation map;
-- product, decision, and execution-plan structure;
+- repository context and navigation;
+- optional product, decision, and execution-plan locations;
 - optional templates for durable plans, decisions, application runbooks, and
   evidence-backed Harness improvements; and
-- an invariant-encoding pattern and skill, plus explicit-only onboarding and
-  proposal-audit skills.
+- an invariant-encoding reference and explicit-only skills for discovery,
+  audit, encoding, and improvement.
 
 It does not install application architecture, product policy, validation
 commands, credentials, a database, schemas, orchestration, or background
@@ -296,8 +246,9 @@ Engineering advice is a separate opt-in payload:
 scripts/install-harness.sh --with-engineering-wisdom --yes /path/to/project
 ```
 
-No skill runs during installation. Onboarding and Harness improvement remain
-explicit-only; invariant encoding responds only to matching work requests.
+All Harness skills require explicit user invocation, including invariant
+encoding. No skill runs during installation or merely because a request
+matches its subject matter.
 
 ## What We Prove
 
@@ -319,19 +270,6 @@ Harness owns three release-evidence boundaries:
 Operating an arbitrary consumer application end to end remains consumer-owned
 research. Harness does not claim that installation alone supplies runtimes,
 fixtures, credentials, logs, or interface automation.
-
-## Protocol V1 End Of Life
-
-The former SQLite `harness-cli` and machine protocol v1 ended support on
-2026-08-10. The last published compatibility release is
-`harness-cli-v0.1.22`. Existing consumers may pin that immutable release, but
-the current repository no longer builds, installs, tests, or publishes it.
-
-Harness does not automatically delete legacy binaries, databases, schemas, or
-state from consumer repositories.
-
-See
-[`decision 0027`](docs/decisions/0027-end-protocol-v1-and-focus-repository-protocol.md).
 
 ## Development
 
