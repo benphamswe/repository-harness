@@ -93,14 +93,14 @@ The exact payload is declared in
 From a target repository:
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/hoangnb24/repository-harness/main/scripts/install-harness.sh?$(date +%s)" |
+curl -fsSL "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.sh?$(date +%s)" |
   bash -s -- --yes
 ```
 
 On PowerShell:
 
 ```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.ps1"))) -Yes
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.ps1"))) -Yes
 ```
 
 Use `--merge` / `-Merge` to preserve existing files and add only missing
@@ -114,18 +114,18 @@ release identity, and delegates installation to that candidate.
 
 ```bash
 # Update an existing Harness repo without moving existing files
-curl -fsSL "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --merge --yes
+curl -fsSL "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --merge --yes
 
 # Back up and replace AGENTS.md, docs/, and scripts/
-curl -fsSL "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --override --yes
+curl -fsSL "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --override --yes
 ```
 
 ```powershell
 # Update an existing Harness repo without moving existing files
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.ps1"))) -Merge -Yes
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.ps1"))) -Merge -Yes
 
 # Back up and replace AGENTS.md, docs/, and scripts/
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.ps1"))) -Override -Yes
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.ps1"))) -Override -Yes
 ```
 
 Use `--merge` when a project already has Harness and you want to append newly
@@ -137,7 +137,7 @@ For older Harness installs whose `AGENTS.md` still contains the full generated
 operating guide, refresh it into the small stable shim:
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --merge --refresh-agent-shim --yes
+curl -fsSL "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --merge --refresh-agent-shim --yes
 scripts/bin/harness status
 scripts/bin/harness doctor
 scripts/bin/harness update --dry-run
@@ -162,17 +162,17 @@ Use `scripts/bin/harness update --abort` to discard only the staged resolution.
 ## Optional Skills
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --claude --yes
+curl -fsSL "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --claude --yes
 ```
 
 Or install into a specific path:
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --directory /path/to/project --yes
+curl -fsSL "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.sh?$(date +%s)" | bash -s -- --directory /path/to/project --yes
 ```
 
 ```powershell
-& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamse/repository-harness/main/scripts/install-harness.ps1"))) -Directory C:\path\to\project -Yes
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/benphamswe/repository-harness/main/scripts/install-harness.ps1"))) -Directory C:\path\to\project -Yes
 ```
 
 Use `--dry-run` on Bash or `-DryRun` on PowerShell to preview changes before
