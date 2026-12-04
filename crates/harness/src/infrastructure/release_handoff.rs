@@ -10,7 +10,7 @@ use crate::application::{CandidateExit, CandidateRequest, PortError, UpdateCandi
 
 macro_rules! harness_repo {
     () => {
-        "benphamse/repository-harness"
+        "benphamswe/repository-harness"
     };
 }
 
